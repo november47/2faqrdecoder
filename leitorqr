@@ -1,0 +1,82 @@
+
+import cv2
+from urllib.parse import urlparse, parse_qs
+
+print("SHACO SENHAS CRACKEADO")
+print(print(r"""
+ ⠀⠀⢀⣤⣤⣤⣤⣤⣤⣀⡀⠀⠀⢀⣀⠄⠀⠀⣀⣠⣤⡤⠤⠀⠀⠀⠀⠀
+⢀⣼⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⡿⠃⠀⣠⣾⣿⠟⠁⠀⠀⠀⠀⠀⠀⠀
+⡼⠋⠁⠀⠈⠉⠙⠛⠛⠉⣡⣿⡟⠀⠀⣼⣿⣿⡿⠀⠀⠀⠀⠀⠀⠀⠀⠀
+⠀⠀⠀⠀⠀⠀⠀⠀⠀⣴⣿⣿⠁⠀⠀⣿⣿⣿⣇⠀⠀⠀⠀⠀⠀⠀⠀⠀
+⠀⠀⠀⠀⠀⠀⠀⠀⢰⣿⣿⣿⠀⠀⠘⣿⣿⣿⣿⠀⠀⠀⠀⠀⠀⠀⠀⠀
+⠀⠀⠀⠀⠀⠀⠀⠀⣿⣿⣿⣿⠀⠀⠀⣿⣿⣿⣿⠀⠀⠀⠀⠀⠀⠀⠀⠀
+⠀⠀⠀⠀⠀⠀⠀⠀⣿⣿⣿⣿⡀⠀⠀⣿⣿⣿⣿⠀⠀⠀⠀⠀⠀⠀⠀⠀
+⠀⠀⠀⢀⣤⣶⣶⣶⣿⣿⣿⣿⡇⠀⠀⣿⣿⣿⣿⠀⠀⠀⠀⠀⠀⠀⠀⠀
+⠀⠀⠀⠈⠉⠉⠙⢿⣿⣿⣿⣿⡇⠀⠀⣿⣿⣿⡿⠀⠀⠀⠀⠀⠀⠀⠀⠀
+⠀⠀⠀⠀⠀⠀⠀⠀⢹⣿⣿⣿⡇⠀⠀⣿⣿⣿⠇⠀⠀⠀⠀⠀⠀⠀⠀⠀
+⠀⠀⠀⠀⠀⠶⢶⣶⣾⣿⣿⣿⠁⠀⢠⣿⣿⡟⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀
+⠀⠀⠀⠀⠀⠀⠀⠈⢿⣿⣿⡏⠀⢀⣾⣿⠟⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀
+⠀⠀⠀⠀⠀⠀⠀⠀⢸⣿⡿⠀⢀⣾⠟⠁⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀
+⠀⠀⠀⠀⠀⠀⠀⢀⣾⡟⢁⣴⣟⣡⣤⣤⣶⣶⣶⣶⣶⣦⣤⣀⠀⠀⠀⠀
+⠀⠀⠀⠀⠀⠀⢠⣾⣟⣴⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣷⣦⣴⠞
+⠀⠀⠀⠀⢀⣴⡿⠿⠛⠛⠋⠉⠉⠉⠉⠉⠉⠛⠛⠿⣿⣿⣿⣿⣿⠟⠁⠀
+⠀⠀⠀⠘⠋⠁⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠙⠻⠟⠁
+⬛️⬛️⬛️⬜️⬜️⬜️⬜️⬜️⬜️⬜️⬛️⬛️⬛️⬛️⬜️⬜️⬜️⬜️
+"""))
+
+# 1. Carregar imagem
+imagem = cv2.imread("mastersenha.png")
+
+if imagem is None:
+    print("Erro: imagem não encontrada!")
+else:
+    print("Imagem carregada com sucesso!")
+
+    # 2. Detectar e ler QR Code
+    detector = cv2.QRCodeDetector()
+    dados, pontos, _ = detector.detectAndDecode(imagem)
+
+    if dados:
+        print("\nQR Code encontrado!")
+
+        # 3. Interpretar o endereço
+        endereco = urlparse(dados)
+        parametros = parse_qs(endereco.query)
+
+        print("\n--- Informações do QR Code ---")
+        print("Protocolo:", endereco.scheme)
+        print("Tipo:", endereco.netloc)
+        print("Identificação:", endereco.path)
+
+        # 4. Extrair parâmetros
+        servico = parametros.get("issuer", ["Não informado"])[0]
+        chave = parametros.get("secret", ["Não encontrada"])[0]
+        digitos = parametros.get("digits", ["6"])[0]
+        periodo = parametros.get("period", ["30"])[0]
+        algoritmo = parametros.get("algorithm", ["SHA1"])[0]
+
+        print("\n--- Configurações de autenticação ---")
+        print("Serviço:", servico)
+        print("Chave:", chave)
+        print("Dígitos:", digitos)
+        print("Período:", periodo)
+        print("Algoritmo:", algoritmo)
+
+        # 5. Exibir imagem
+        cv2.imshow("Minha imagem", imagem)
+
+    else:
+        print("Nenhum QR Code encontrado!")
+
+cv2.imshow("Minha imagem", imagem)
+
+while True:
+    tecla = cv2.waitKey(100)
+
+    if cv2.getWindowProperty("Minha imagem", cv2.WND_PROP_VISIBLE) < 1:
+        break
+
+    if tecla == 27:
+        break
+
+cv2.destroyAllWindows()
